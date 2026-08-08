@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MeetingMind — AI Meeting Notes</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">◆</span>
+        <span class="brand-name">MeetingMind</span>
+      </div>
+
+      <nav class="nav">
+        <a href="#" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">▦</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-view="meetings">
+          <span class="nav-icon">▤</span> Meetings
+        </a>
+        <a href="#" class="nav-item" data-view="upload">
+          <span class="nav-icon">⬆</span> New Upload
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="plan-card">
+          <div class="plan-title">Free &amp; Local</div>
+          <div class="plan-sub">Whisper + Llama 3.1 · $0 / mo</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="subtitle">Your meetings, transcribed and summarized automatically.</p>
+        </div>
+        <button class="btn btn-primary" id="openUploadBtn">+ New Upload</button>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Meetings</div>
+          <div class="stat-value" id="statMeetings">0</div>
+          <div class="stat-trend">All time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Action Items</div>
+          <div class="stat-value" id="statActionItems">0</div>
+          <div class="stat-trend">Tracked automatically</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Words Transcribed</div>
+          <div class="stat-value" id="statWords">0</div>
+          <div class="stat-trend">Via local Whisper</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Latest Meeting</div>
+          <div class="stat-value stat-value-small" id="statLatest">—</div>
+          <div class="stat-trend">Most recent upload</div>
+        </div>
+      </section>
+
+      <!-- Upload dropzone -->
+      <section class="panel" id="uploadPanel">
+        <div class="panel-header">
+          <h2>Upload a meeting recording</h2>
+          <span class="pill">.mp3 · .wav · .m4a · .mp4 · .webm</span>
+        </div>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept=".mp3,.wav,.m4a,.mp4,.webm" hidden />
+          <div class="dropzone-icon">⬆</div>
+          <div class="dropzone-title">Drag &amp; drop audio here, or click to browse</div>
+          <div class="dropzone-sub">Transcribed with Whisper, summarized with a local LLM — 100% free</div>
+        </div>
+        <div id="uploadStatus" class="upload-status hidden">
+          <div class="spinner"></div>
+          <span id="uploadStatusText">Transcribing audio…</span>
+        </div>
+      </section>
+
+      <!-- Meetings list -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Recent Meetings</h2>
+          <button class="btn btn-ghost" id="refreshBtn">Refresh</button>
+        </div>
+        <div class="meetings-grid" id="meetingsGrid">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">▤</div>
+            <p>No meetings yet. Upload a recording to get started.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Meeting detail modal -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Meeting</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3>Summary</h3>
+          <p id="modalSummary" class="modal-summary"></p>
+        </div>
+        <div class="modal-section">
+          <h3>Action Items</h3>
+          <div id="modalActionItems" class="action-items-list"></div>
+        </div>
+        <div class="modal-section">
+          <h3>Full Transcript</h3>
+          <p id="modalTranscript" class="modal-transcript"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
